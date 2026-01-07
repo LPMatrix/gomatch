@@ -22,9 +22,9 @@ function Stone({ color, position, isLastMove }: { color: StoneColor, position: [
             <mesh castShadow receiveShadow scale={[1, 0.45, 1]} position={[0, 0.1, 0]}>
                 <sphereGeometry args={[0.22, 32, 16]} />
                 <meshStandardMaterial
-                    color={color === 'black' ? '#0a0a0a' : '#fafafa'}
-                    roughness={color === 'black' ? 0.2 : 0.1}
-                    metalness={0.1}
+                    color={color === 'black' ? '#0f0f0f' : '#f8fafc'}
+                    roughness={color === 'black' ? 0.3 : 0.15}
+                    metalness={color === 'black' ? 0.3 : 0.1}
                 />
             </mesh>
             {isLastMove && (
@@ -97,7 +97,7 @@ function Board3D({ board, lastMove, onPlay, turn }: { board: BoardState, lastMov
                 onPointerDown={handlePointerDown}
             >
                 <boxGeometry args={[BOARD_WIDTH + 1, 1, BOARD_WIDTH + 1]} />
-                <meshStandardMaterial color="#1e293b" roughness={0.4} metalness={0.2} />
+                <meshStandardMaterial color="#334155" roughness={0.7} metalness={0.1} />
             </mesh>
 
             {/* Grid Lines */}
